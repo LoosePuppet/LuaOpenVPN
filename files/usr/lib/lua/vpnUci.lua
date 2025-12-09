@@ -2,7 +2,7 @@ require "uci"
 
 local M = {}
 
-function M.dump(o)
+function dump(o)
     if type(o) == 'table' then
         local s = '{ '
       for k,v in pairs(o) do
