@@ -30,6 +30,9 @@ end
 local x = uci.cursor()
 function M.servers()
     local openvpn = {}
+    if x:get_all("openvpn") == nil then
+        return openvpn
+    end
     for k, v in pairs(x:get_all("openvpn")) do
         local tmp = x:get("openvpn", k, "mode")
         local enabled = x:get("openvpn", k, "enable")
